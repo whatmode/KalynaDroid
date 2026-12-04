@@ -61,7 +61,7 @@ jobs:
           pacman -Qip "${packages[0]}"
           mkdir -p dist
           cp "${packages[0]}" dist/
-          sha256sum dist/*.pkg.tar.zst > dist/SHA256SUMS
+          (cd dist && sha256sum *.pkg.tar.zst > SHA256SUMS && sha256sum -c SHA256SUMS)
 
       - name: Upload pacman package
         uses: actions/upload-artifact@v4
